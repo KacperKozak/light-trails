@@ -12,6 +12,7 @@ export const findTextStepTime = (
     prevTimeIndex: number,
     nextTime: number,
     total: number,
+    endIndex: number,
     frames: TrailFrame[],
 ): NextStepTime => {
     for (const frame of frames) {
@@ -33,7 +34,7 @@ export const findTextStepTime = (
     if (nextTime > total) {
         return {
             nextTime: total,
-            nextTimeIndex: 0,
+            nextTimeIndex: endIndex,
             pause: true,
             end: true,
         }

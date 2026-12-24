@@ -1,5 +1,8 @@
 import { Renderer, Values } from '../types'
 
+// `transform` is one CSS property, so parts set by other frames have to be remembered
+const elementTransforms = new WeakMap<ElementCSSInlineStyle, Values>()
+
 export const styleRenderer = (element: ElementCSSInlineStyle | HTMLElement): Renderer => {
     const renderer: Renderer = (values) => {
         const { text, x, y, scale, scaleX, scaleY, skewX, skewY, rotate, ...styles } =
@@ -11,16 +14,18 @@ export const styleRenderer = (element: ElementCSSInlineStyle | HTMLElement): Ren
             element.textContent = text
         }
 
-        const transform = getTransform({
-            x,
-            y,
-            scale,
-            scaleX,
-            scaleY,
-            skewX,
-            skewY,
-            rotate,
-        })
+        const transform = getTransform(
+            mergeTransforms(element, {
+                x,
+                y,
+                scale,
+                scaleX,
+                scaleY,
+                skewX,
+                skewY,
+                rotate,
+            }),
+        )
 
         if (transform) {
             setCssValue(element, { transform })
@@ -31,6 +36,17 @@ export const styleRenderer = (element: ElementCSSInlineStyle | HTMLElement): Ren
     ;(renderer as any).__EL = element
 
     return renderer
+}
+
+const mergeTransforms = (element: ElementCSSInlineStyle, values: Values): Values => {
+    const transforms = elementTransforms.get(element) ?? {}
+
+    for (const [key, value] of Object.entries(values)) {
+        if (value !== undefined) transforms[key] = value
+    }
+
+    elementTransforms.set(element, transforms)
+    return transforms
 }
 
 const getTransform = (values: Values) => {

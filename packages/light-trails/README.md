@@ -11,7 +11,7 @@ npm install light-trails
 ## Examples
 
 ```js
-import { lightTrails, trail, fromTo, delay, val } from 'light-trails'
+import { lightTrails, trail, fromTo, delay, val, color } from 'light-trails'
 
 const elementTrail = trail('#my-element', [
     fromTo({ opacity: val(0, 1) }, 400),

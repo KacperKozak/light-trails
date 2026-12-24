@@ -18,7 +18,7 @@ export const trail = (
                     frame = frame(renderer)
                 }
 
-                offset += Math.max(...frame.map((frame) => frame.duration))
+                offset += Math.max(0, ...frame.map((frame) => frame.duration))
                 return frame
             })
             .flat()

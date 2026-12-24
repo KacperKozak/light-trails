@@ -1,6 +1,6 @@
 {
   "name": "light-trails-inspector",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Timeline inspector for the light-trails",
   "repository": "https://github.com/KacperKozak/light-trails",
   "author": "Kacper Kozak",
@@ -10,6 +10,9 @@
     "build": "rm -rf dist && rollup --config",
     "watch": "rollup --config --watch"
   },
+  "files": [
+    "dist"
+  ],
   "main": "dist/light-trails-inspector.esm.js",
   "module": "dist/light-trails-inspector.esm.js",
   "types": "dist/types/light-trails-inspector.esm.d.ts",

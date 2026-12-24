@@ -19,7 +19,13 @@ export const render = (
                 break
 
             case FrameType.Callback:
-                frame.callback(false)
+                if (
+                    frame.isAfter !== false &&
+                    shouldSkipFrame(currentTime, currentTimeIndex, frame)
+                ) {
+                    frame.isAfter = false
+                    frame.callback(false)
+                }
                 break
         }
     }
@@ -47,7 +53,10 @@ export const render = (
                 break
 
             case FrameType.Callback:
-                frame.callback(true)
+                if (!frame.isAfter) {
+                    frame.isAfter = true
+                    frame.callback(true)
+                }
                 break
         }
     }

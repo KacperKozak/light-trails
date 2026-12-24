@@ -35,7 +35,7 @@ npm install light-trails
     - [.pause()](#pause)
     - [.prepare()](#prepare)
     - [.getStatus()](#getstatus)
-    - [.find(Prev/Next)Pause()](#findPrevPause-and-findNextPause)
+    - [.find(Prev/Next)PauseTime()](#findprevpausetime-and-findnextpausetime)
   - [Trail](#trail)
     - [Custom renderer](#custom-renderer)
   - [Composition](#composition-1)
@@ -47,6 +47,7 @@ npm install light-trails
     - [set(…)](#setvalues-object)
     - [delay(…)](#delayduration-number)
     - [pause()](#pause-1)
+    - [action(…)](#actioncallback-function)
   - [Values](#values)
     - [val(…)](#vala-number-b-number-suffix-string)
     - [color(…)](#colora-string-b-string)
@@ -238,7 +239,7 @@ const animation = lightTrails(trail, {
 
 #### `.play()`
 
-Starts the animation
+Starts the animation. If it has already ended, it plays again from the beginning.
 
 ```ts
 animation.play()
@@ -285,13 +286,13 @@ animation.getStatus()
 }
 ```
 
-#### `.findPrevPause()` and `.findNextPause()`
+#### `.findPrevPauseTime()` and `.findNextPauseTime()`
 
 Finds next or prev pause time.
 
 ```ts
-animation.findNextPause()
-animation.findPrevPause()
+animation.findNextPauseTime()
+animation.findPrevPauseTime()
 ```
 
 # Trail
@@ -455,6 +456,18 @@ const elTrail = trail(el, [
   fromTo({ opacity: val(0, 1) }, 200),
   pause(),
   fromTo({ opacity: val(1, 0) }, 200),
+])
+```
+
+### `action(callback: Function)`
+
+Calls a function when the animation head passes a specific place. The callback gets `true` when the head moves past it and `false` when it goes back before it (e.g. by `seek()` or replay). It's also called once on the first render with the initial state.
+
+```ts
+const elTrail = trail(el, [
+  fromTo({ opacity: val(0, 1) }, 200),
+  action((isAfter) => console.log(isAfter ? 'visible' : 'not yet')),
+  delay(500),
 ])
 ```
 

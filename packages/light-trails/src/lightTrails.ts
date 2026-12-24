@@ -1,3 +1,4 @@
+import { findEndIndex } from './timeline/findEndIndex'
 import { findTextStepTime } from './timeline/findTextStepTime'
 import { prepareFrames } from './timeline/prepareFrames'
 import { render } from './timeline/render'
@@ -44,17 +45,23 @@ export const lightTrails = (
     let currentTime = 0
     let currentTimeIndex = 0
     let playing = false
+    let finished = false
+    let requestId = 0
+    // Every play/pause starts a new run, so a stale loop can recognize itself and stop
+    let currentRun = 0
 
     const frames = prepareFrames(trailFunction(0))
     const total = totalDuration(frames)
+    const endIndex = findEndIndex(total, frames)
 
     const prepare = () => {
         render(currentTime, currentTimeIndex, frames)
     }
 
-    const seek = (time: number, offsetIndex = 0) => {
+    const seek = (time: number, offsetIndex = time >= total ? endIndex : 0) => {
         currentTime = time
         currentTimeIndex = offsetIndex
+        finished = time >= total && offsetIndex >= endIndex
         updateOnCurrent()
     }
 
@@ -63,37 +70,53 @@ export const lightTrails = (
         options.onUpdate?.()
     }
 
+    const rewind = () => {
+        currentTime = 0
+        currentTimeIndex = 0
+        finished = false
+        // Index -1 is before every frame, even those which start at 0
+        render(0, -1, frames)
+    }
+
     const play = () => {
         if (playing) return
 
-        let start = 0
+        const run = ++currentRun
+        let prevFrameTime: number | undefined
         playing = true
+
+        if (finished) rewind()
 
         options.onPlay?.()
 
         const step = (time: number) => {
-            if (!start) {
-                start = time
+            if (prevFrameTime === undefined) {
+                prevFrameTime = time
                 // skip first frame
-                requestAnimationFrame(step)
+                requestId = requestAnimationFrame(step)
                 return
             }
 
-            const diff = time - start
-            start = time
+            const diff = time - prevFrameTime
+            prevFrameTime = time
 
             const { nextTime, nextTimeIndex, pause, end } = findTextStepTime(
                 currentTime,
                 currentTimeIndex,
                 currentTime + diff,
                 total,
+                endIndex,
                 frames,
             )
 
             currentTime = nextTime
             currentTimeIndex = nextTimeIndex
+            finished = end
 
             updateOnCurrent()
+
+            // Paused from a callback during the update
+            if (run !== currentRun) return
 
             if (end) {
                 playing = false
@@ -101,20 +124,27 @@ export const lightTrails = (
                 return
             }
 
-            if (!playing || pause) {
+            if (pause) {
                 playing = false
                 options.onPause?.(false)
                 return
             }
 
-            requestAnimationFrame(step)
+            requestId = requestAnimationFrame(step)
         }
 
-        requestAnimationFrame(step)
+        // Paused from a callback before the first frame
+        if (run !== currentRun) return
+
+        requestId = requestAnimationFrame(step)
     }
 
     const pause = () => {
+        if (!playing) return
+
         playing = false
+        currentRun++
+        cancelAnimationFrame(requestId)
         options.onPause?.(true)
     }
 

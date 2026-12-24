@@ -1,6 +1,6 @@
 {
   "name": "light-trails",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "The extendable TypeScript animation library",
   "repository": "https://github.com/KacperKozak/light-trails",
   "author": "Kacper Kozak",
@@ -13,6 +13,9 @@
     "test:watch": "jest --watch",
     "prepare": "yarn build"
   },
+  "files": [
+    "dist"
+  ],
   "main": "dist/light-trails.esm.js",
   "module": "dist/light-trails.esm.js",
   "types": "dist/types/light-trails.esm.d.ts",
