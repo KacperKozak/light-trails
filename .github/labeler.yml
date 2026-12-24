@@ -1,23 +1,35 @@
 Docs:
-  - 'packages/page/**'
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'packages/page/**'
 
 Lib:
-  - 'packages/light-trails/**'
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'packages/light-trails/**'
 
 Inspector:
-  - 'packages/light-trails-inspector/**'
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'packages/light-trails-inspector/**'
 
 Node Dependencies:
-  - '**/package.json'
-  - '**/yarn.lock'
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/package.json'
+          - '**/pnpm-lock.yaml'
 
 Readme:
-  - '**/README.md'
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/README.md'
 
 Dev environment:
-  - '**/.editorconfig'
-  - '**/.eslintrc.js'
-  - '**/.gitignore'
-  - '**/.prettierrc.js'
-  - '**/.pretterignore'
-  - '**/tsconfig.json'
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/.editorconfig'
+          - '**/eslint.config.js'
+          - '**/.gitignore'
+          - '**/.prettierrc'
+          - '**/.prettierignore'
+          - '**/tsconfig*.json'

@@ -46,11 +46,7 @@ export interface TrailFrameAction extends TrailFrameBase {
 }
 
 export type TrailFrame =
-    | TrailFrameSet
-    | TrailFrameTween
-    | TrailFramePause
-    | TrailFrameDelay
-    | TrailFrameAction
+    TrailFrameSet | TrailFrameTween | TrailFramePause | TrailFrameDelay | TrailFrameAction
 
 export interface Values {
     [key: string]: any

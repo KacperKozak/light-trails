@@ -3,36 +3,34 @@
   "repository": "https://github.com/KacperKozak/light-trails",
   "author": "Kacper Kozak",
   "license": "MIT",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
-    "watch": "yarn wsrun --exclude-missing watch",
-    "build": "yarn wsrun --stages --exclude-missing build",
-    "typecheck": "yarn wsrun --exclude-missing typecheck",
-    "lint": "eslint  --ext .ts,.tsx,.js packages/*/src/",
-    "test": "yarn wsrun --exclude-missing test",
-    "format": "prettier --write \"./**/*.{js,jsx,ts,tsx,json}\"",
-    "prepare": "husky install"
+    "watch": "pnpm -r --parallel watch",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "lint-staged": {
-    "*.{ts,tsx,js}": [
+    "*.{ts,js}": [
       "eslint --fix",
-      "prettier --write",
-      "bash -c yarn typecheck"
+      "prettier --write"
     ]
   },
   "devDependencies": {
-    "@parcel/transformer-sass": "2.3.2",
-    "@typescript-eslint/eslint-plugin": "^5.13.0",
-    "@typescript-eslint/parser": "^5.13.0",
-    "eslint": "^8.10.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-jest": "^26.1.1",
-    "eslint-plugin-prettier": "^4.0.0",
-    "husky": "^7.0.0",
-    "lint-staged": "^12.3.5",
-    "prettier": "^3.0.1",
-    "wsrun": "^5.2.4"
-  }
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jest": "^29.18.3",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "tsdown": "^0.23.12",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.33.0"
 }

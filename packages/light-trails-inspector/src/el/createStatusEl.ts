@@ -11,8 +11,8 @@ export const createStatusEl = () => {
         const textStatus = status.playing
             ? 'Playing'
             : status.ended
-            ? 'End'
-            : `Paused (${status.currentTimeIndex})`
+              ? 'End'
+              : `Paused (${status.currentTimeIndex})`
         el.innerText = `${round(status.currentTime)}/${status.total} [${textStatus}]`
     }
 
