@@ -1,0 +1,11 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "unicorn", "oxc", "jest"],
+    "categories": { "correctness": "error" },
+    "rules": {
+        "no-console": "error",
+        "no-useless-rename": "error",
+        "object-shorthand": "error"
+    },
+    "ignorePatterns": ["**/dist", "**/coverage"]
+}

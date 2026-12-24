@@ -7,7 +7,6 @@ import {
     trail,
     val,
     delay,
-    color,
     parallel,
     sequence,
 } from 'light-trails'

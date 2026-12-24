@@ -41,14 +41,12 @@ export interface TrailFrameTween extends TrailFrameBase {
 export interface TrailFrameAction extends TrailFrameBase {
     type: FrameType.Callback
     callback: (isAfter: boolean) => void
+    /** Last reported state, undefined before the first render */
+    isAfter?: boolean
 }
 
 export type TrailFrame =
-    | TrailFrameSet
-    | TrailFrameTween
-    | TrailFramePause
-    | TrailFrameDelay
-    | TrailFrameAction
+    TrailFrameSet | TrailFrameTween | TrailFramePause | TrailFrameDelay | TrailFrameAction
 
 export interface Values {
     [key: string]: any

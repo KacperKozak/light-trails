@@ -5,5 +5,4 @@ node_modules
 .history
 coverage
 .cache
-.parcel-cache
 *.log

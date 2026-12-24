@@ -25,9 +25,9 @@ export const inspector = (anim: LightTrailsInstance) => {
         render()
     }
 
-    anim.__dev.options.onPause = () => {
+    anim.__dev.options.onPause = (manual) => {
         status = anim.getStatus()
-        userOptions.onPause?.(false)
+        userOptions.onPause?.(manual)
         render()
     }
 

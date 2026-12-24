@@ -7,7 +7,7 @@ export const sequence =
         let offset = startAt
         return frames.flatMap((frameFn) => {
             const frame = frameFn(offset)
-            offset = totalDuration(frame)
+            offset = Math.max(offset, totalDuration(frame))
             return frame
         })
     }

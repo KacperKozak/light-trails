@@ -1,4 +1,4 @@
-import 'core-js'
+import { describe, expect, test } from 'bun:test'
 import { color } from './'
 
 describe('color', () => {
