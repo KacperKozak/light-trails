@@ -1,52 +1,87 @@
 import { Renderer, Values } from '../types'
 
-// `transform` is one CSS property, so parts set by other frames have to be remembered
-const elementTransforms = new WeakMap<ElementCSSInlineStyle, Values>()
-
-export const styleRenderer = (element: ElementCSSInlineStyle | HTMLElement): Renderer => {
-    const renderer: Renderer = (values) => {
-        const { text, x, y, scale, scaleX, scaleY, skewX, skewY, rotate, ...styles } =
-            values
-
-        setCssValue(element, styles)
-
-        if (text !== undefined && element instanceof HTMLElement) {
-            element.textContent = text
-        }
-
-        const transform = getTransform(
-            mergeTransforms(element, {
-                x,
-                y,
-                scale,
-                scaleX,
-                scaleY,
-                skewX,
-                skewY,
-                rotate,
-            }),
-        )
-
-        if (transform) {
-            setCssValue(element, { transform })
-        }
-    }
-
-    // Only for inspector
-    ;(renderer as any).__EL = element
-
-    return renderer
+/** Renderer of an element, remembers what was written to skip unchanged values */
+export interface ElementRenderer extends Renderer {
+    write: (values: Values, writer?: object, force?: boolean) => void
+    isLastWriter: (writer: object) => boolean
+    /** Only for inspector */
+    __EL: ElementCSSInlineStyle
 }
 
-const mergeTransforms = (element: ElementCSSInlineStyle, values: Values): Values => {
-    const transforms = elementTransforms.get(element) ?? {}
+const TRANSFORM_KEYS = new Set([
+    'x',
+    'y',
+    'scale',
+    'scaleX',
+    'scaleY',
+    'skewX',
+    'skewY',
+    'rotate',
+])
 
-    for (const [key, value] of Object.entries(values)) {
-        if (value !== undefined) transforms[key] = value
+// One renderer per element, so separate trails and animations share the written state
+const elementRenderers = new WeakMap<ElementCSSInlineStyle, ElementRenderer>()
+
+export const isElementRenderer = (renderer: Renderer): renderer is ElementRenderer =>
+    '__EL' in renderer
+
+export const styleRenderer = (
+    element: ElementCSSInlineStyle | HTMLElement,
+): ElementRenderer => {
+    const existing = elementRenderers.get(element)
+    if (existing) return existing
+
+    const written: Values = {}
+    // `transform` is one CSS property, so parts set by other frames have to be remembered
+    const transforms: Values = {}
+    let lastWriter: object | undefined
+
+    const write = (values: Values, writer?: object, force = false) => {
+        lastWriter = writer
+        const styles: Values = {}
+        let stylesChanged = force
+        let transformChanged = false
+
+        for (const key in values) {
+            const value = values[key]
+
+            if (TRANSFORM_KEYS.has(key)) {
+                if (value === undefined) continue
+                if (force || transforms[key] !== value) transformChanged = true
+                transforms[key] = value
+            } else if (key === 'text') {
+                if (value === undefined || (!force && written.text === value)) continue
+                if (element instanceof HTMLElement) element.textContent = value
+                written.text = value
+            } else {
+                if (written[key] !== value) stylesChanged = true
+                styles[key] = value
+            }
+        }
+
+        // Styles are written together, because shorthands can reset other properties
+        if (stylesChanged) {
+            Object.assign(written, styles)
+            setCssValue(element, styles)
+        }
+
+        if (transformChanged) {
+            setCssValue(element, { transform: getTransform(transforms) })
+        }
     }
 
-    elementTransforms.set(element, transforms)
-    return transforms
+    const renderer: ElementRenderer = Object.assign(
+        // Called directly it always writes, like any other renderer
+        (values: Values) => write(values, undefined, true),
+        {
+            write,
+            isLastWriter: (writer: object) => lastWriter === writer,
+            __EL: element,
+        },
+    )
+
+    elementRenderers.set(element, renderer)
+    return renderer
 }
 
 const getTransform = (values: Values) => {

@@ -1,7 +1,7 @@
 import { findEndIndex } from './timeline/findEndIndex'
 import { findTextStepTime } from './timeline/findTextStepTime'
 import { prepareFrames } from './timeline/prepareFrames'
-import { render } from './timeline/render'
+import { createRender } from './timeline/createRender'
 import { totalDuration } from './timeline/totalDuration'
 import { FrameType, SimpleTrailFunction, TrailFrame } from './types'
 
@@ -53,9 +53,10 @@ export const lightTrails = (
     const frames = prepareFrames(trailFunction(0))
     const total = totalDuration(frames)
     const endIndex = findEndIndex(total, frames)
+    const render = createRender(frames)
 
     const prepare = () => {
-        render(currentTime, currentTimeIndex, frames)
+        render(currentTime, currentTimeIndex, true)
     }
 
     const seek = (time: number, offsetIndex = time >= total ? endIndex : 0) => {
@@ -65,8 +66,8 @@ export const lightTrails = (
         updateOnCurrent()
     }
 
-    const updateOnCurrent = () => {
-        render(currentTime, currentTimeIndex, frames)
+    const updateOnCurrent = (force = false) => {
+        render(currentTime, currentTimeIndex, force)
         options.onUpdate?.()
     }
 
@@ -75,7 +76,7 @@ export const lightTrails = (
         currentTimeIndex = 0
         finished = false
         // Index -1 is before every frame, even those which start at 0
-        render(0, -1, frames)
+        render(0, -1)
     }
 
     const play = () => {
@@ -83,6 +84,7 @@ export const lightTrails = (
 
         const run = ++currentRun
         let prevFrameTime: number | undefined
+        let firstUpdate = true
         playing = true
 
         if (finished) rewind()
@@ -113,7 +115,8 @@ export const lightTrails = (
             currentTimeIndex = nextTimeIndex
             finished = end
 
-            updateOnCurrent()
+            updateOnCurrent(firstUpdate)
+            firstUpdate = false
 
             // Paused from a callback during the update
             if (run !== currentRun) return
