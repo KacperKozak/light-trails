@@ -1,8 +1,9 @@
+import { describe, expect, jest, test } from 'bun:test'
 import { delay, fromTo, lightTrails, pause, set, trail, val } from './'
 import { action } from './operators'
 
 describe('lightTrails', () => {
-    const values = { a: null, b: null }
+    const values: Record<string, unknown> = { a: null, b: null }
 
     const mainTrail = trail(
         (frameValues) => Object.assign(values, frameValues),

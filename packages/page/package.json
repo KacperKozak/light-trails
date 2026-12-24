@@ -7,7 +7,7 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "predeploy": "pnpm build",
+    "predeploy": "bun run build",
     "deploy": "gh-pages -d dist",
     "typecheck": "tsc --noEmit"
   },

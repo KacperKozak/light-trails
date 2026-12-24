@@ -4,33 +4,31 @@
   "author": "Kacper Kozak",
   "license": "MIT",
   "scripts": {
-    "watch": "pnpm -r --parallel watch",
-    "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
-    "lint": "eslint .",
-    "test": "pnpm -r test",
+    "build": "bun run --filter 'light-trails' build && bun run --filter 'light-trails-inspector' build && bun run --filter 'page' build",
+    "typecheck": "bun run --filter '*' typecheck",
+    "lint": "oxlint --deny-warnings",
+    "test": "bun test",
     "format": "prettier --write .",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,js}": [
-      "eslint --fix",
+      "oxlint --fix",
       "prettier --write"
     ]
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-jest": "^29.18.3",
-    "globals": "^17.15.1",
+    "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "tsdown": "^0.23.12",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript": "^7.1.2"
   },
   "type": "module",
-  "packageManager": "pnpm@10.33.0"
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*"
+  ]
 }

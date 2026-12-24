@@ -13,9 +13,9 @@
     "typecheck": "tsc --noEmit",
     "build": "tsdown",
     "watch": "tsdown --watch",
-    "test": "jest --coverage",
-    "test:watch": "jest --watch",
-    "prepublishOnly": "pnpm build"
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "prepublishOnly": "bun run build"
   },
   "files": [
     "dist"
@@ -23,14 +23,6 @@
   "main": "dist/light-trails.esm.js",
   "module": "dist/light-trails.esm.js",
   "types": "dist/light-trails.esm.d.ts",
-  "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "jest": "^30.5.2",
-    "ts-jest": "^29.4.15"
-  },
-  "type": "module",
-  "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "node"
-  }
+  "devDependencies": {},
+  "type": "module"
 }

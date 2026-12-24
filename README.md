@@ -6,6 +6,8 @@
 The extendable and framework-agnostic animation library with a timeline inspector.
 
 ```bash
+bun add light-trails
+# or
 pnpm add light-trails
 # or
 yarn add light-trails

@@ -17,7 +17,7 @@ Node Dependencies:
   - changed-files:
       - any-glob-to-any-file:
           - '**/package.json'
-          - '**/pnpm-lock.yaml'
+          - '**/bun.lock'
 
 Readme:
   - changed-files:
@@ -28,7 +28,7 @@ Dev environment:
   - changed-files:
       - any-glob-to-any-file:
           - '**/.editorconfig'
-          - '**/eslint.config.js'
+          - '**/.oxlintrc.json'
           - '**/.gitignore'
           - '**/.prettierrc'
           - '**/.prettierignore'

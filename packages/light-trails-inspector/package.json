@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsdown",
     "watch": "tsdown --watch",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "bun run build"
   },
   "files": [
     "dist"
